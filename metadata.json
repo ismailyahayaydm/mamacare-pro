@@ -1,0 +1,6 @@
+{
+  "name": "ClinicTriage — Offline Nurse Triage & Referral Log",
+  "description": "Offline-first clinical triage workspace with deterministic acuity scoring, referral action planning, human-in-the-loop verification timestamps, and local clinic queue storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
