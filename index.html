@@ -1157,6 +1157,48 @@
         border-bottom: 0;
       }
 
+      .sample-banner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 11px 16px;
+        margin-bottom: 16px;
+        background-color: #fffbeb;
+        border: 2px solid #d97706;
+        border-radius: var(--radius-md);
+        color: #78350f;
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+
+      .sample-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 2px 7px;
+        border-radius: var(--radius-sm);
+        background-color: #fef3c7;
+        border: 1px solid #d97706;
+        color: #92400e;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        vertical-align: middle;
+        margin-left: 6px;
+      }
+
+      .demo-audit-line {
+        margin-top: 10px;
+        margin-bottom: 16px;
+        padding: 10px 14px;
+        border-radius: var(--radius-md);
+        background-color: #fffbeb;
+        border: 1px dashed #d97706;
+        color: #78350f;
+        font-size: 13px;
+      }
+
       @media (max-width: 960px) {
         .gov-grid {
           grid-template-columns: 1fr;
@@ -1306,6 +1348,9 @@
             </p>
           </div>
           <div class="preset-bar no-print">
+            <button type="button" class="btn btn-sm btn-gold" id="loadExampleCaseBtn">
+              Load example case (sample data)
+            </button>
             <span class="preset-label">PHC Sample Cases:</span>
             <button type="button" class="btn btn-sm btn-outline-gold" data-preset="preeclampsia_spike">
               Silent Preeclampsia Spike
@@ -1323,6 +1368,11 @@
               Clear Form
             </button>
           </div>
+        </div>
+
+        <div id="triageSampleBanner" class="sample-banner hidden" role="status" aria-live="polite">
+          <span>Sample case. Not a real patient. For demonstration only.</span>
+          <span class="sample-badge">SAMPLE</span>
         </div>
 
         <!-- Clinical Equipment & Maternal Anatomy Visual Reference Strip -->
@@ -1782,6 +1832,11 @@
           </div>
         </div>
 
+        <div id="queueSampleBanner" class="sample-banner hidden" role="status" aria-live="polite">
+          <span>Sample case. Not a real patient. For demonstration only.</span>
+          <span class="sample-badge">SAMPLE</span>
+        </div>
+
         <div id="clearConfirmBar" class="toast-banner hidden" style="background: var(--risk-high-bg); border-color: var(--risk-high-bd); color: var(--risk-high-fg);">
           <span>Remove all locally saved antenatal triage records from this device?</span>
           <div class="row-actions">
@@ -1808,6 +1863,8 @@
             <div class="kpi-value" id="kpiPending">0</div>
           </div>
         </div>
+
+        <div id="queueDemoLine" class="demo-audit-line hidden" style="margin-top: -8px;"></div>
 
         <div class="panel">
           <div class="queue-toolbar no-print">
@@ -1874,6 +1931,11 @@
               Proof-of-Concept architecture detailing how MaternaGuard AI trains across diverse Nigerian regional datasets and maintains safe clinical triage when clinic data quality is incomplete or noisy.
             </p>
           </div>
+        </div>
+
+        <div id="govSampleBanner" class="sample-banner hidden" role="status" aria-live="polite">
+          <span>Sample case. Not a real patient. For demonstration only.</span>
+          <span class="sample-badge">SAMPLE</span>
         </div>
 
         <div class="kpi-strip">
@@ -2224,6 +2286,31 @@
       </div>
     </div>
 
+    <!-- Confirm Overwrite Sample Case Modal -->
+    <div id="sampleConfirmModal" class="modal-backdrop no-print" hidden role="alertdialog" aria-modal="true" aria-labelledby="sampleConfirmTitle">
+      <div class="modal-card" style="max-width: 520px;">
+        <div class="modal-header">
+          <div>
+            <h2 class="section-heading" id="sampleConfirmTitle">Overwrite Existing Form Data?</h2>
+            <div class="meta-line">Confirmation required before loading sample case</div>
+          </div>
+        </div>
+        <div class="modal-body">
+          <p style="margin: 0; color: var(--ink-primary);">
+            You have already entered or modified data in the antenatal intake form. Loading the example case (<strong>Aisha B. (example)</strong>) will replace your current form entries.
+          </p>
+          <div class="row-actions" style="justify-content: flex-end;">
+            <button type="button" class="btn btn-sm btn-secondary" id="cancelSampleOverwriteBtn">
+              Cancel &amp; Keep Current Data
+            </button>
+            <button type="button" class="btn btn-sm btn-gold" id="confirmSampleOverwriteBtn">
+              Overwrite &amp; Load Example Case
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script>
       (function () {
         "use strict";
@@ -2232,7 +2319,7 @@
         const NURSE_PREF_KEY = "clinic_triage_nurse_v1";
 
         const SYMPTOM_ITEMS = [
-          { id: "headache", label: "Severe Persistent Headache", meta: "Frontal/occipital unresponsive to rest", weight: 0.22 },
+          { id: "headache", label: "Severe Persistent Headache", meta: "Frontal/occipital unresponsive to rest", weight: 0.24 },
           { id: "vision", label: "Blurred Vision / Flashing Lights", meta: "Preeclampsia CNS warning sign", weight: 0.28 },
           { id: "epigastric", label: "Epigastric / Right Upper Pain", meta: "Hepatic capsule stretch / HELLP sign", weight: 0.28 },
           { id: "edema", label: "Facial, Hand, or Pedal Edema", meta: "Sudden non-dependent swelling", weight: 0.16 },
@@ -2451,6 +2538,37 @@
           }
         };
 
+        const EXAMPLE_CASE = {
+          patientName: "Aisha B. (example)",
+          mrn: "ANC-EX-0142",
+          ageYears: "22",
+          gestationalAge: "31",
+          gravidaParity: "G2 P1",
+          phcCenter: "Example PHC, Ingawa LGA",
+          regionZone: "North-West · Rural PHC",
+          chiefComplaint: "headache for two days, swelling of face and hands",
+          v1Sbp: "112",
+          v1Dbp: "72",
+          v1Weight: "58.0",
+          v2Sbp: "124",
+          v2Dbp: "82",
+          v2Weight: "60.5",
+          bpSystolic: "146",
+          bpDiastolic: "96",
+          weightKg: "62.0",
+          hbLevel: "9.8",
+          urineProtein: "+2",
+          fundalHeight: "30",
+          fetalHeartRate: "148",
+          maternalPulse: "92",
+          lang: "ha",
+          voiceTranscript: "Ciwon kai kwana biyu, duhun gani, da kumburin fuska da hannu",
+          symptoms: ["headache", "vision", "edema"],
+          referralActions: ["mgso4", "antihypertensive", "ets_transfer", "referral_slip", "danger_counseling"],
+          receivingFacility: "Example General Hospital · OB-GYN (Ingawa)",
+          referralNotes: "Sample preeclampsia case: BP +34/+24 mmHg vs Visit 1 with +2 proteinuria, severe persistent headache, blurred vision, and facial/hand edema. Demonstration data only."
+        };
+
         const el = {
           tabTriage: document.getElementById("tabTriage"),
           tabQueue: document.getElementById("tabQueue"),
@@ -2561,13 +2679,23 @@
           downloadDemoMp4Btn: document.getElementById("downloadDemoMp4Btn"),
           demoDirectUrlInput: document.getElementById("demoDirectUrlInput"),
           copyDemoLinkBtn: document.getElementById("copyDemoLinkBtn"),
-          closeDemoModalBtn: document.getElementById("closeDemoModalBtn")
+          closeDemoModalBtn: document.getElementById("closeDemoModalBtn"),
+          loadExampleCaseBtn: document.getElementById("loadExampleCaseBtn"),
+          triageSampleBanner: document.getElementById("triageSampleBanner"),
+          queueSampleBanner: document.getElementById("queueSampleBanner"),
+          queueDemoLine: document.getElementById("queueDemoLine"),
+          govSampleBanner: document.getElementById("govSampleBanner"),
+          sampleConfirmModal: document.getElementById("sampleConfirmModal"),
+          confirmSampleOverwriteBtn: document.getElementById("confirmSampleOverwriteBtn"),
+          cancelSampleOverwriteBtn: document.getElementById("cancelSampleOverwriteBtn")
         };
 
         let activeLang = "en";
         let activeRiskFilter = "all";
         let lastAutoTier = null;
         let pathwayTouchedByUser = false;
+        let isSampleCaseLoaded = false;
+        let userHasTypedInForm = false;
 
         function escapeHtml(str) {
           return String(str == null ? "" : str)
@@ -2751,7 +2879,7 @@
           const today = new Date();
           today.setHours(0, 0, 0, 0);
 
-          const diffDays = Math.floor((today.getTime() - lmp.getTime()) / (1000 * 60 * 60 * 24));
+          const diffDays = Math.round((today.getTime() - lmp.getTime()) / (1000 * 60 * 60 * 24));
           if (diffDays < 0) {
             setVitalFlag(el.flagLmp, "LMP cannot be in the future", "alert");
             return { valid: false, edd: "" };
@@ -2902,7 +3030,7 @@
             } else if (hb < 10.0) {
               setVitalFlag(el.flagHb, "Moderate anemia (7.0–9.9)", "warn");
               upgrade("moderate");
-              drivers.push({ label: "Moderate Anemia (Hb " + hb.toFixed(1) + " g/dL)", weight: 0.22, high: false });
+              drivers.push({ label: "Moderate Anemia (Hb " + hb.toFixed(1) + " g/dL)", weight: 0.2, high: false });
             } else if (hb < 11.0) {
               setVitalFlag(el.flagHb, "Mild anemia (10.0–10.9)", "warn");
               upgrade("moderate");
@@ -3246,6 +3374,114 @@
           el.validationError.classList.add("hidden");
           pathwayTouchedByUser = false;
           lastAutoTier = null;
+          isSampleCaseLoaded = false;
+          userHasTypedInForm = false;
+          updateSampleBanners();
+          evaluateMaternalRisk();
+        }
+
+        function updateSampleBanners() {
+          const hasSavedSample = loadQueue().some((r) => Boolean(r.isSample));
+          if (el.triageSampleBanner) {
+            el.triageSampleBanner.classList.toggle("hidden", !isSampleCaseLoaded);
+          }
+          if (el.queueSampleBanner) {
+            el.queueSampleBanner.classList.toggle("hidden", !hasSavedSample);
+          }
+          if (el.govSampleBanner) {
+            el.govSampleBanner.classList.toggle("hidden", !hasSavedSample);
+          }
+        }
+
+        function hasUserEnteredFormData() {
+          if (userHasTypedInForm) return true;
+          const textInputs = [
+            el.patientName,
+            el.mrn,
+            el.ageYears,
+            el.lmpDate,
+            el.gestationalAge,
+            el.gravidaParity,
+            el.phcCenter,
+            el.chiefComplaint,
+            el.v1Sbp,
+            el.v1Dbp,
+            el.v1Weight,
+            el.v2Sbp,
+            el.v2Dbp,
+            el.v2Weight,
+            el.bpSystolic,
+            el.bpDiastolic,
+            el.weightKg,
+            el.hbLevel,
+            el.fundalHeight,
+            el.fetalHeartRate,
+            el.maternalPulse,
+            el.voiceTranscript,
+            el.receivingFacility,
+            el.referralNotes,
+            el.overrideReason
+          ];
+          if (textInputs.some((node) => node && node.value.trim() !== "")) return true;
+          if (el.urineProtein.value !== "Negative") return true;
+          if (getCheckedValues(el.symptomCheckGrid).length > 0) return true;
+          if (getCheckedValues(el.referralActionsGrid).length > 0) return true;
+          return false;
+        }
+
+        function loadExampleCase(forceOverwrite) {
+          if (!forceOverwrite && hasUserEnteredFormData()) {
+            el.sampleConfirmModal.hidden = false;
+            return;
+          }
+          const p = EXAMPLE_CASE;
+          el.patientName.value = p.patientName;
+          el.mrn.value = p.mrn;
+          el.ageYears.value = p.ageYears;
+          el.lmpDate.value = weeksAgoDateString(Number(p.gestationalAge));
+          calculateGestationalAgeFromLmp(true);
+          el.gestationalAge.value = p.gestationalAge;
+          el.gravidaParity.value = p.gravidaParity;
+          el.phcCenter.value = p.phcCenter;
+          el.regionZone.value = p.regionZone;
+          el.chiefComplaint.value = p.chiefComplaint;
+          el.v1Sbp.value = p.v1Sbp;
+          el.v1Dbp.value = p.v1Dbp;
+          el.v1Weight.value = p.v1Weight;
+          el.v2Sbp.value = p.v2Sbp;
+          el.v2Dbp.value = p.v2Dbp;
+          el.v2Weight.value = p.v2Weight;
+          el.bpSystolic.value = p.bpSystolic;
+          el.bpDiastolic.value = p.bpDiastolic;
+          el.weightKg.value = p.weightKg;
+          el.hbLevel.value = p.hbLevel;
+          el.urineProtein.value = p.urineProtein;
+          el.fundalHeight.value = p.fundalHeight;
+          el.fetalHeartRate.value = p.fetalHeartRate;
+          el.maternalPulse.value = p.maternalPulse;
+
+          activeLang = p.lang;
+          document.querySelectorAll("[data-lang]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === activeLang));
+          });
+          renderLanguagePhrases();
+
+          el.voiceTranscript.value = p.voiceTranscript;
+          setCheckedValues(el.symptomCheckGrid, p.symptoms, true);
+          setCheckedValues(el.referralActionsGrid, p.referralActions, false);
+          el.receivingFacility.value = p.receivingFacility;
+          el.referralNotes.value = p.referralNotes;
+          if (!el.nurseName.value.trim()) el.nurseName.value = "Demo Nurse (Sample)";
+          if (!el.nurseId.value.trim()) el.nurseId.value = "SAMPLE-CHEW-01";
+          el.riskOverride.value = "auto";
+          el.overrideReason.value = "";
+          el.nurseAttestation.checked = false;
+          el.validationError.classList.add("hidden");
+          pathwayTouchedByUser = false;
+          lastAutoTier = null;
+          isSampleCaseLoaded = true;
+          userHasTypedInForm = false;
+          updateSampleBanners();
           evaluateMaternalRisk();
         }
 
@@ -3258,6 +3494,9 @@
           el.validationError.classList.add("hidden");
           pathwayTouchedByUser = false;
           lastAutoTier = null;
+          isSampleCaseLoaded = false;
+          userHasTypedInForm = false;
+          updateSampleBanners();
           evaluateMaternalRisk();
         }
 
@@ -3396,7 +3635,9 @@
             verifiedBy: nurseName,
             verifiedStaffId: nurseId,
             verifiedAt,
-            verifiedAtIso: now.toISOString()
+            verifiedAtIso: now.toISOString(),
+            isSample: Boolean(isSampleCaseLoaded),
+            sampleTag: isSampleCaseLoaded ? "SAMPLE" : "CLINICAL"
           };
 
           saveNursePrefs(nurseName, nurseId);
@@ -3407,6 +3648,7 @@
           showToast(
             "Verified & logged " +
               record.patientName +
+              (record.isSample ? " [SAMPLE]" : "") +
               " (" +
               RISK_META[record.finalRisk].label +
               ") at " +
@@ -3420,12 +3662,29 @@
 
         function renderQueue() {
           const allRecords = loadQueue();
+          const realRecords = allRecords.filter((r) => !r.isSample);
+          const sampleRecords = allRecords.filter((r) => Boolean(r.isSample));
           const query = el.queueSearchInput.value.trim().toLowerCase();
 
-          el.kpiTotal.textContent = String(allRecords.length);
-          el.kpiHigh.textContent = String(allRecords.filter((r) => r.finalRisk === "high").length);
-          el.kpiModerate.textContent = String(allRecords.filter((r) => r.finalRisk === "moderate").length);
-          el.kpiPending.textContent = String(allRecords.filter((r) => r.referralStatus === "Pending Referral").length);
+          updateSampleBanners();
+
+          el.kpiTotal.textContent = String(realRecords.length);
+          el.kpiHigh.textContent = String(realRecords.filter((r) => r.finalRisk === "high").length);
+          el.kpiModerate.textContent = String(realRecords.filter((r) => r.finalRisk === "moderate").length);
+          el.kpiPending.textContent = String(realRecords.filter((r) => r.referralStatus === "Pending Referral").length);
+
+          if (sampleRecords.length > 0) {
+            el.queueDemoLine.innerHTML =
+              "<strong>Demo:</strong> " +
+              sampleRecords.length +
+              " sample " +
+              (sampleRecords.length === 1 ? "record" : "records") +
+              " saved in queue (tagged <strong>SAMPLE</strong>) — excluded from all real clinic audit metrics above.";
+            el.queueDemoLine.classList.remove("hidden");
+          } else {
+            el.queueDemoLine.classList.add("hidden");
+            el.queueDemoLine.textContent = "";
+          }
 
           const filtered = allRecords.filter((rec) => {
             if (activeRiskFilter !== "all" && rec.finalRisk !== activeRiskFilter) return false;
@@ -3476,6 +3735,7 @@
                 "<td>" +
                 '<div class="patient-name">' +
                 escapeHtml(rec.patientName) +
+                (rec.isSample ? '<span class="sample-badge">SAMPLE</span>' : "") +
                 "</div>" +
                 '<div class="meta-line mono">' +
                 escapeHtml(rec.mrn) +
@@ -3576,9 +3836,13 @@
             rec.id + " · Verified " + rec.verifiedAt + " by " + rec.verifiedBy + " (" + rec.verifiedStaffId + ")";
 
           el.modalBody.innerHTML =
+            (rec.isSample
+              ? '<div class="sample-banner" style="margin-bottom: 4px;"><span>Sample case. Not a real patient. For demonstration only.</span><span class="sample-badge">SAMPLE</span></div>'
+              : "") +
             '<div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">' +
             '<div><div class="detail-label">Antenatal Patient</div><div style="font-size:18px; font-weight:700;">' +
             escapeHtml(rec.patientName) +
+            (rec.isSample ? '<span class="sample-badge">SAMPLE</span>' : "") +
             '</div><div class="meta-line mono">' +
             escapeHtml(rec.mrn) +
             " · " +
@@ -3672,6 +3936,7 @@
           }
           const headers = [
             "RecordID",
+            "SampleTag",
             "PatientName",
             "ANC_MRN",
             "Age",
@@ -3700,6 +3965,7 @@
             lines.push(
               [
                 r.id,
+                r.isSample ? "SAMPLE" : "",
                 r.patientName,
                 r.mrn,
                 r.ageYears,
@@ -3735,7 +4001,12 @@
             showToast("No saved antenatal records in the queue to export yet.");
             return;
           }
-          downloadFile("maternaguard-clinic-queue.json", JSON.stringify(rows, null, 2), "application/json");
+          const taggedRows = rows.map((r) => ({
+            ...r,
+            isSample: Boolean(r.isSample),
+            sampleTag: r.isSample ? "SAMPLE" : "CLINICAL"
+          }));
+          downloadFile("maternaguard-clinic-queue.json", JSON.stringify(taggedRows, null, 2), "application/json");
         }
 
         function startVoiceCapture() {
@@ -3774,7 +4045,12 @@
         }
 
         function renderGovernanceAudit() {
-          const records = loadQueue();
+          const allRecords = loadQueue();
+          const records = allRecords.filter((r) => !r.isSample);
+          const sampleRecords = allRecords.filter((r) => Boolean(r.isSample));
+
+          updateSampleBanners();
+
           el.govTotalCases.textContent = String(records.length);
           const zoneCounts = {};
           const langCounts = {};
@@ -3794,9 +4070,19 @@
           el.govPartialCases.textContent = String(partialCount);
           el.govOverrideRate.textContent = records.length ? Math.round((overrideCount / records.length) * 100) + "%" : "0%";
 
+          const demoLineHtml =
+            sampleRecords.length > 0
+              ? '<div class="demo-audit-line" style="margin-bottom:0;"><strong>Demo:</strong> ' +
+                sampleRecords.length +
+                " sample " +
+                (sampleRecords.length === 1 ? "case" : "cases") +
+                " logged (tagged <strong>SAMPLE</strong>) — excluded from every real audit metric above.</div>"
+              : "";
+
           if (records.length === 0) {
-            el.govAuditBreakdown.textContent =
-              "No verified cases logged on this device yet. Log an assessment (or test the Stockout / Poor Data Edge Case preset) to populate live device audit telemetry.";
+            el.govAuditBreakdown.innerHTML =
+              "<div>No real verified cases logged on this device yet. Log a clinical assessment to populate live device audit telemetry.</div>" +
+              demoLineHtml;
             return;
           }
 
@@ -3812,7 +4098,8 @@
             zoneSummary +
             "</div><div style='margin-top:6px;'><strong>Intake Language Distribution:</strong> " +
             langSummary +
-            "</div>";
+            "</div>" +
+            demoLineHtml;
         }
 
         // Initialization
@@ -3823,6 +4110,7 @@
         loadNursePrefs();
         calculateGestationalAgeFromLmp(false);
         el.queueCountBadge.textContent = String(loadQueue().length);
+        updateSampleBanners();
         updateClock();
         setInterval(updateClock, 1000);
         evaluateMaternalRisk();
@@ -3846,6 +4134,23 @@
 
         document.querySelectorAll("[data-preset]").forEach((btn) => {
           btn.addEventListener("click", () => applyPreset(btn.getAttribute("data-preset")));
+        });
+        el.loadExampleCaseBtn.addEventListener("click", () => loadExampleCase(false));
+        el.confirmSampleOverwriteBtn.addEventListener("click", () => {
+          el.sampleConfirmModal.hidden = true;
+          loadExampleCase(true);
+        });
+        el.cancelSampleOverwriteBtn.addEventListener("click", () => {
+          el.sampleConfirmModal.hidden = true;
+        });
+        el.sampleConfirmModal.addEventListener("click", (e) => {
+          if (e.target === el.sampleConfirmModal) el.sampleConfirmModal.hidden = true;
+        });
+        el.triageForm.addEventListener("input", () => {
+          userHasTypedInForm = true;
+        });
+        el.triageForm.addEventListener("change", () => {
+          userHasTypedInForm = true;
         });
         el.resetFormBtn.addEventListener("click", resetForm);
 
@@ -3956,6 +4261,7 @@
           if (delBtn) {
             const id = delBtn.getAttribute("data-delete-id");
             saveQueue(loadQueue().filter((r) => r.id !== id));
+            updateSampleBanners();
             renderQueue();
           }
         });
@@ -3970,6 +4276,7 @@
         el.confirmClearQueueBtn.addEventListener("click", () => {
           saveQueue([]);
           el.clearConfirmBar.classList.add("hidden");
+          updateSampleBanners();
           renderQueue();
         });
 
