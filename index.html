@@ -240,6 +240,33 @@
         background-color: rgba(223, 185, 86, 0.14);
       }
 
+      .preset-bar .btn-outline-gold[aria-pressed="true"] {
+        background: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 100%);
+        color: var(--green-950);
+        border-color: var(--gold-300);
+      }
+
+      .preset-feedback-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        margin-bottom: 16px;
+        background-color: rgba(238, 212, 132, 0.14);
+        border: 1px solid var(--gold-400);
+        border-radius: var(--radius-md);
+        color: var(--gold-100);
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      #triageForm,
+      #triageSampleBanner {
+        scroll-margin-top: 76px;
+      }
+
       .btn-secondary {
         background-color: var(--ivory-card);
         color: var(--ink-primary);
@@ -1368,6 +1395,13 @@
               Clear Form
             </button>
           </div>
+        </div>
+
+        <div id="presetFeedbackBar" class="preset-feedback-bar hidden no-print" role="status" aria-live="polite">
+          <span id="presetFeedbackText"></span>
+          <button type="button" class="btn btn-sm btn-gold" id="jumpToFormBtn">
+            View Form &darr;
+          </button>
         </div>
 
         <div id="triageSampleBanner" class="sample-banner hidden" role="status" aria-live="polite">
@@ -2687,7 +2721,10 @@
           govSampleBanner: document.getElementById("govSampleBanner"),
           sampleConfirmModal: document.getElementById("sampleConfirmModal"),
           confirmSampleOverwriteBtn: document.getElementById("confirmSampleOverwriteBtn"),
-          cancelSampleOverwriteBtn: document.getElementById("cancelSampleOverwriteBtn")
+          cancelSampleOverwriteBtn: document.getElementById("cancelSampleOverwriteBtn"),
+          presetFeedbackBar: document.getElementById("presetFeedbackBar"),
+          presetFeedbackText: document.getElementById("presetFeedbackText"),
+          jumpToFormBtn: document.getElementById("jumpToFormBtn")
         };
 
         let activeLang = "en";
@@ -3377,7 +3414,29 @@
           isSampleCaseLoaded = false;
           userHasTypedInForm = false;
           updateSampleBanners();
-          evaluateMaternalRisk();
+          const evalResult = evaluateMaternalRisk();
+          document.querySelectorAll("[data-preset]").forEach((b) => {
+            b.setAttribute("aria-pressed", String(b.getAttribute("data-preset") === key));
+          });
+          const riskLabel = (RISK_META[evalResult.finalTier] && RISK_META[evalResult.finalTier].label) || evalResult.finalTier;
+          showPresetFeedback("Loaded case: " + p.patientName + " (" + riskLabel + ")", true);
+          scrollToFormOnCompactViewport();
+        }
+
+        function showPresetFeedback(msg, showJumpBtn) {
+          if (!el.presetFeedbackBar || !el.presetFeedbackText) return;
+          el.presetFeedbackText.textContent = msg;
+          el.presetFeedbackBar.classList.remove("hidden");
+          if (el.jumpToFormBtn) {
+            el.jumpToFormBtn.classList.toggle("hidden", !showJumpBtn);
+          }
+        }
+
+        function scrollToFormOnCompactViewport() {
+          if (window.innerWidth <= 1080 && el.triageForm) {
+            const target = !el.triageSampleBanner.classList.contains("hidden") ? el.triageSampleBanner : el.triageForm;
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
         }
 
         function updateSampleBanners() {
@@ -3483,9 +3542,12 @@
           userHasTypedInForm = false;
           updateSampleBanners();
           evaluateMaternalRisk();
+          document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+          showPresetFeedback("Loaded example case: Aisha B. (example) — High Risk", true);
+          scrollToFormOnCompactViewport();
         }
 
-        function resetForm() {
+        function resetForm(fromUserButton) {
           el.triageForm.reset();
           loadNursePrefs();
           calculateGestationalAgeFromLmp(false);
@@ -3496,8 +3558,14 @@
           lastAutoTier = null;
           isSampleCaseLoaded = false;
           userHasTypedInForm = false;
+          document.querySelectorAll("[data-preset]").forEach((b) => b.setAttribute("aria-pressed", "false"));
           updateSampleBanners();
           evaluateMaternalRisk();
+          if (fromUserButton) {
+            showPresetFeedback("Form cleared — all fields reset for new antenatal intake.", false);
+          } else if (el.presetFeedbackBar) {
+            el.presetFeedbackBar.classList.add("hidden");
+          }
         }
 
         function switchTab(tabName) {
@@ -4152,7 +4220,11 @@
         el.triageForm.addEventListener("change", () => {
           userHasTypedInForm = true;
         });
-        el.resetFormBtn.addEventListener("click", resetForm);
+        el.resetFormBtn.addEventListener("click", () => resetForm(true));
+        el.jumpToFormBtn.addEventListener("click", () => {
+          const target = !el.triageSampleBanner.classList.contains("hidden") ? el.triageSampleBanner : el.triageForm;
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
 
         document.querySelectorAll("[data-lang]").forEach((btn) => {
           btn.addEventListener("click", () => {
