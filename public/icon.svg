@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MamaCare Pro Icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#062522" />
+      <stop offset="55%" stop-color="#0B3B36" />
+      <stop offset="100%" stop-color="#125850" />
+    </linearGradient>
+    <linearGradient id="roseGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFD08C" />
+      <stop offset="50%" stop-color="#DFB35C" />
+      <stop offset="100%" stop-color="#D96B84" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bgGrad)" />
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="rgba(239,208,140,0.28)" stroke-width="4" />
+  <!-- Heart protective crescent -->
+  <path
+    d="M256 410C160 352 108 292 108 216c0-48 36-84 82-84 28 0 52 14 66 36 14-22 38-36 66-36 46 0 82 36 82 84 0 76-52 136-148 194z"
+    fill="none"
+    stroke="url(#roseGold)"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Mother & Baby silhouette heart accent -->
+  <circle cx="222" cy="212" r="24" fill="#EFD08C" />
+  <circle cx="288" cy="242" r="18" fill="#F294A8" />
+  <path
+    d="M190 296c8-36 32-56 58-56 20 0 34 14 40 30 14-6 30 2 34 18 4 14-6 30-24 38-28 12-78 4-108-30z"
+    fill="url(#roseGold)"
+    opacity="0.92"
+  />
+</svg>

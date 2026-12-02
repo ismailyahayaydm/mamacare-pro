@@ -1,6 +1,6 @@
 {
-  "name": "ClinicTriage — Offline Nurse Triage & Referral Log",
-  "description": "Offline-first clinical triage workspace with deterministic acuity scoring, referral action planning, human-in-the-loop verification timestamps, and local clinic queue storage.",
+  "name": "MamaCare Pro - Pregnancy & Maternal Health Tracker",
+  "description": "Offline-first Pregnancy and Maternal Health Tracker PWA built with React, TypeScript, and Tailwind CSS for longitudinal blood pressure tracking, multilingual symptom intake, smart clinical drivers, nurse verification, and local clinic queue logs.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
