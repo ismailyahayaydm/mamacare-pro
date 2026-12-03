@@ -225,7 +225,7 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
             MamaCare Pro · Pregnancy &amp; Maternal Health Tracker
           </h1>
           <p className="mt-1.5 text-sm text-teal-100/85 max-w-3xl">
-            Offline antenatal care &amp; smart tracking for nurses and CHEWs: monitor longitudinal BP, hemoglobin, proteinuria, and multilingual symptoms aligned with FMOH &amp; WHO guidelines.
+            Offline antenatal assessment and risk tracking for nurses and CHEWs: monitor longitudinal BP, hemoglobin, proteinuria, and multilingual symptoms aligned with FMOH &amp; WHO guidelines.
           </p>
         </div>
 
@@ -414,7 +414,7 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
           <div>
             <h2 className="text-sm font-bold text-[#efd08c]">Pregnancy Anatomy &amp; Fundal Height</h2>
             <p className="mt-1 text-xs text-teal-100/80 leading-relaxed">
-              Measure symphysis-to-fundus in cm. Between 20–36 wks, expect Fundal Height &approx; Gestational Age (&plusmn;2 cm).
+              Measure symphysis-to-fundus in cm. Between 20–36 wks, expect Fundal Height ≈ Gestational Age (&plusmn;2 cm).
             </p>
           </div>
         </article>
@@ -430,9 +430,9 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
       >
         {/* Left Column */}
         <div className="rounded-xl border border-[#c8963e] bg-white shadow-sm overflow-hidden">
-          {/* 01. Intake */}
+          {/* Maternal Antenatal Intake */}
           <div className="p-5 sm:p-6">
-            <h2 className="text-base font-bold text-slate-900">01. Maternal Antenatal Intake</h2>
+            <h2 className="text-base font-bold text-slate-900">Maternal Antenatal Intake</h2>
             <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
               Record ANC card identifiers, gestational age, and primary health center context.
             </p>
@@ -602,9 +602,9 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
             </div>
           </div>
 
-          {/* 02. Longitudinal Multi-Visit Vitals */}
+          {/* Longitudinal Multi-Visit Vitals */}
           <div className="border-t border-slate-200 p-5 sm:p-6">
-            <h2 className="text-base font-bold text-slate-900">02. Longitudinal Multi-Visit Vitals &amp; Labs</h2>
+            <h2 className="text-base font-bold text-slate-900">Longitudinal Multi-Visit Vitals &amp; Labs</h2>
             <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
               Enter prior antenatal visit baselines alongside today&apos;s readings to catch progressive blood pressure spikes early.
             </p>
@@ -856,11 +856,11 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
             </div>
           </div>
 
-          {/* 03. Multilingual Symptom & Voice Note Intake */}
+          {/* Multilingual Symptom & Voice Note Intake */}
           <div className="border-t border-slate-200 p-5 sm:p-6">
-            <h2 className="text-base font-bold text-slate-900">03. Multilingual Symptom &amp; Voice Note Intake</h2>
+            <h2 className="text-base font-bold text-slate-900">Multilingual Symptom &amp; Voice Note Intake</h2>
             <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
-              Capture symptoms in English, Hausa, Yoruba, or Igbo. Smart phrase matching maps local danger phrases directly into structured clinical risk indicators.
+              Capture symptoms in English, Hausa, Yoruba, or Igbo. Phrase matching maps local danger expressions directly into structured clinical risk indicators.
             </p>
 
             <div className="flex flex-wrap items-center justify-between gap-2.5 mb-3">
@@ -951,11 +951,11 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
 
         {/* Right Column: Risk Stratification, Referral & Verification */}
         <div className="rounded-xl border border-[#c8963e] bg-white shadow-sm overflow-hidden lg:sticky lg:top-20">
-          {/* 04. Risk Stratification */}
+          {/* Risk Stratification */}
           <div className="p-5 sm:p-6">
-            <h2 className="text-base font-bold text-slate-900">04. Smart Risk Stratification &amp; Drivers</h2>
+            <h2 className="text-base font-bold text-slate-900">Risk Stratification &amp; Clinical Drivers</h2>
             <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
-              Longitudinal smart tracking aligned with Nigerian FMOH &amp; WHO antenatal criteria.
+              Longitudinal threshold scoring aligned with Nigerian FMOH &amp; WHO antenatal criteria.
             </p>
 
             <div className="flex items-center justify-between gap-3 rounded-lg border border-[#dfb35c]/70 bg-[#0b3b36] px-4 py-3 text-white mb-3.5">
@@ -987,9 +987,9 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
             </div>
 
             <div className="text-xs font-semibold text-slate-500 mb-2">
-              Top Clinical Risk Drivers (Smart Feature Attribution)
+              Top Clinical Risk Drivers
             </div>
-            <div id="shapDriversList" className="space-y-2 mb-4">
+            <div id="clinicalDriversList" className="space-y-2 mb-4">
               {evaluation.drivers.map((d) => {
                 const pct = Math.min(100, Math.round((d.weight / 0.45) * 100));
                 return (
@@ -1025,9 +1025,9 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
             />
           </div>
 
-          {/* 05. Referral Actions */}
+          {/* Referral Actions */}
           <div className="border-t border-slate-200 p-5 sm:p-6">
-            <h2 className="text-base font-bold text-slate-900">05. Referral Actions &amp; FMOH Protocol</h2>
+            <h2 className="text-base font-bold text-slate-900">Referral Actions &amp; FMOH Protocol</h2>
             <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
               Select referral disposition and immediate nurse/CHEW interventions.
             </p>
@@ -1125,11 +1125,11 @@ export const TriageTrackerView: React.FC<TriageTrackerViewProps> = ({
             </div>
           </div>
 
-          {/* 06. Human-in-the-Loop Verification */}
+          {/* Human-in-the-Loop Verification */}
           <div className="border-t border-slate-200 p-5 sm:p-6">
-            <h2 className="text-base font-bold text-slate-900">06. Human-in-the-Loop Verification</h2>
+            <h2 className="text-base font-bold text-slate-900">Human-in-the-Loop Verification</h2>
             <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
-              MamaCare Pro is a smart tracking and decision-support tool. Nurse/CHEW verification with timestamp is mandatory before local storage.
+              MamaCare Pro is a clinical decision-support tracker. Nurse/CHEW verification with timestamp is mandatory before local storage.
             </p>
 
             <div className="rounded-lg border border-[#dfb35c]/60 bg-[#0b3b36] p-4 text-white space-y-3">

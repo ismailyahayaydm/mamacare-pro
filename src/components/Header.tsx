@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-[#dfb35c] to-[#c8963e] px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-bold text-[#062522] hover:from-[#efd08c] hover:to-[#dfb35c] transition-colors whitespace-nowrap shrink-0 min-h-[40px]"
             >
               <PlayCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span>Demo Video</span>
+              <span>Workflow Tour</span>
             </button>
           </div>
         </div>

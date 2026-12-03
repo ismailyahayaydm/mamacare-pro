@@ -55,8 +55,7 @@ export function downloadFile(filename: string, content: string, mimeType: string
   URL.revokeObjectURL(url);
 }
 
-export function exportQueueCsv(rows: ClinicRecord[]): boolean {
-  if (rows.length === 0) return false;
+export function buildQueueCsv(rows: ClinicRecord[]): string {
   const headers = [
     'RecordID',
     'SampleTag',
@@ -115,7 +114,12 @@ export function exportQueueCsv(rows: ClinicRecord[]): boolean {
         .join(','),
     );
   });
-  downloadFile('mamacare-pro-clinic-queue.csv', lines.join('\n'), 'text/csv;charset=utf-8');
+  return lines.join('\n');
+}
+
+export function exportQueueCsv(rows: ClinicRecord[]): boolean {
+  if (rows.length === 0) return false;
+  downloadFile('mamacare-pro-clinic-queue.csv', buildQueueCsv(rows), 'text/csv;charset=utf-8');
   return true;
 }
 

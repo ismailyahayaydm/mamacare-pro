@@ -8,13 +8,20 @@ import type {
   TriageFormState,
 } from '../types/maternal';
 
+import appIconImg from '../assets/images/app-icon.jpg';
+import bpMonitorImg from '../assets/images/bp-monitor.jpg';
+import clinicLoungeImg from '../assets/images/clinic-lounge.jpg';
+import labDiagnosticsImg from '../assets/images/lab-diagnostics.jpg';
+import midwifeCareImg from '../assets/images/midwife-care.jpg';
+import pregnancyAnatomyImg from '../assets/images/pregnancy-anatomy.jpg';
+
 export const BRAND_ASSETS = {
-  profileIcon: '/src/assets/images/mamacare_app_profile_1796198092258.jpg',
-  coverBanner: '/src/assets/images/mamacare_cover_banner_1796198089072.jpg',
-  bpMonitor: '/src/assets/images/mamacare_bp_monitor_1796198092143.jpg',
-  labDiagnostics: '/src/assets/images/mamacare_lab_diagnostics_1796198091184.jpg',
-  pregnancyAnatomy: '/src/assets/images/mamacare_pregnancy_anatomy_1796198091722.jpg',
-  midwifeCare: '/src/assets/images/mamacare_midwife_care_1796198092868.jpg',
+  profileIcon: appIconImg,
+  coverBanner: clinicLoungeImg,
+  bpMonitor: bpMonitorImg,
+  labDiagnostics: labDiagnosticsImg,
+  pregnancyAnatomy: pregnancyAnatomyImg,
+  midwifeCare: midwifeCareImg,
 };
 
 export const GEOPOLITICAL_ZONES = [

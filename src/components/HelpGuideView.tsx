@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, PlayCircle } from 'lucide-react';
+import { PlayCircle, Printer } from 'lucide-react';
 import { BRAND_ASSETS } from '../data/clinicalCatalog';
 
 interface HelpGuideViewProps {
@@ -19,7 +19,7 @@ export const HelpGuideView: React.FC<HelpGuideViewProps> = ({
             MamaCare Pro · Offline Clinic &amp; App Guide
           </h1>
           <p className="mt-1.5 text-sm text-teal-100/85 max-w-3xl">
-            Built-in field reference and template package for Primary Healthcare Center nurses, midwives, and CHEWs. Works 100% offline with zero internet required.
+            Built-in field reference for Primary Healthcare Center nurses, midwives, and CHEWs. Works 100% offline with zero internet required.
           </p>
         </div>
 
@@ -30,16 +30,16 @@ export const HelpGuideView: React.FC<HelpGuideViewProps> = ({
             className="inline-flex items-center gap-1.5 min-h-[38px] rounded-lg border border-[#dfb35c]/50 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#efd08c] hover:bg-white/15"
           >
             <PlayCircle className="w-4 h-4" aria-hidden="true" />
-            <span>Watch Video Guide</span>
+            <span>Workflow Tour</span>
           </button>
-          <a
-            href="/mamacare-pro-codester-package.zip"
-            download="MamaCare-Pro-React-PWA-Template.zip"
-            className="inline-flex items-center gap-1.5 min-h-[38px] rounded-lg border border-rose-300/60 bg-gradient-to-r from-[#db6482] to-[#c24162] px-3.5 py-1.5 text-xs font-bold text-white hover:from-[#e47994] hover:to-[#d34e6f]"
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1.5 min-h-[38px] rounded-lg border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-white/15"
           >
-            <Download className="w-4 h-4" aria-hidden="true" />
-            <span>Download Source ZIP</span>
-          </a>
+            <Printer className="w-4 h-4" aria-hidden="true" />
+            <span>Print Reference</span>
+          </button>
           <button
             type="button"
             onClick={onBackToTriage}
@@ -89,7 +89,7 @@ export const HelpGuideView: React.FC<HelpGuideViewProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
         <div className="rounded-xl border border-[#c8963e] bg-white p-5 sm:p-6">
-          <h2 className="text-base font-bold text-slate-900">01. Step-by-Step Antenatal Tracker Workflow</h2>
+          <h2 className="text-base font-bold text-slate-900">Step-by-Step Antenatal Tracker Workflow</h2>
           <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
             Follow these steps during each routine or urgent ANC consultation.
           </p>
@@ -130,7 +130,7 @@ export const HelpGuideView: React.FC<HelpGuideViewProps> = ({
         </div>
 
         <div className="rounded-xl border border-[#c8963e] bg-white p-5 sm:p-6">
-          <h2 className="text-base font-bold text-slate-900">02. FMOH &amp; WHO Clinical Threshold Reference</h2>
+          <h2 className="text-base font-bold text-slate-900">FMOH &amp; WHO Clinical Threshold Reference</h2>
           <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
             Deterministic screening thresholds used by MamaCare Pro.
           </p>
@@ -178,7 +178,7 @@ export const HelpGuideView: React.FC<HelpGuideViewProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         <div className="rounded-xl border border-[#c8963e] bg-white p-5 sm:p-6 overflow-x-auto">
-          <h2 className="text-base font-bold text-slate-900">03. Multilingual Danger-Sign Phrase Reference</h2>
+          <h2 className="text-base font-bold text-slate-900">Multilingual Danger-Sign Phrase Reference</h2>
           <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
             Verbal screening phrases in Hausa, Yoruba, and Igbo for rapid intake.
           </p>
@@ -227,7 +227,7 @@ export const HelpGuideView: React.FC<HelpGuideViewProps> = ({
         </div>
 
         <div className="rounded-xl border border-[#c8963e] bg-white p-5 sm:p-6">
-          <h2 className="text-base font-bold text-slate-900">04. Stockouts, Poor Data &amp; Shift Backup Guide</h2>
+          <h2 className="text-base font-bold text-slate-900">Stockouts, Poor Data &amp; Shift Backup Guide</h2>
           <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
             Practical guidance for uninterrupted offline clinic operations.
           </p>

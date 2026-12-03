@@ -1,88 +1,81 @@
-# MamaCare Pro — Template Documentation
+# Documentation — MamaCare Pro
 
-Thank you for choosing **MamaCare Pro - Pregnancy & Maternal Health Tracker**. This guide explains the project structure, configuration, PWA setup, and how to customize branding or clinical catalogs.
-
----
-
-## 1. Folder Structure
+## 1. Project Structure
 
 ```text
 mamacare-pro/
-├── index.html                        # App entry HTML + PWA / Apple touch meta tags
-├── metadata.json                     # App manifest descriptor
-├── package.json                      # Dependencies & Vite scripts
-├── tsconfig.json                     # TypeScript config (includes vite-plugin-pwa/client)
-├── vite.config.ts                    # Vite + Tailwind v4 + VitePWA manifest & Workbox config
+├── .env.example
+├── index.html
+├── LICENSE
+├── package.json
+├── README.md
+├── tsconfig.json
+├── vite.config.ts
 ├── public/
-│   ├── icon.svg                      # Vector logo mark
-│   ├── apple-touch-icon.png          # 180x180 iOS home screen icon
-│   ├── pwa-192x192.png               # 192x192 Android/Chrome PWA icon
-│   ├── pwa-512x512.png               # 512x512 splash PWA icon
-│   ├── pwa-maskable-512x512.png      # 512x512 safe-zone maskable icon
-│   └── branding/
-│       ├── mamacare-pro-profile-photo.png
-│       └── mamacare-pro-cover-photo.png
+│   ├── apple-touch-icon.png
+│   ├── icon.svg
+│   ├── pwa-192x192.png
+│   ├── pwa-512x512.png
+│   └── pwa-maskable-512x512.png
 └── src/
-    ├── main.tsx                      # Registers PWA SW (`registerSW`) & mounts React root
-    ├── App.tsx                       # Root state, Daily/Total scope, modals, storage sync
-    ├── index.css                     # Tailwind CSS v4 import & print/typography helpers
-    ├── assets/images/                # Branded clinical illustrations & photography
-    ├── types/maternal.ts             # Full TypeScript interfaces
-    ├── data/clinicalCatalog.ts       # Language packs, presets, FMOH pathways, sample case
-    ├── utils/riskEngine.ts           # LMP calculator, age validator, risk stratification engine
-    ├── utils/storageAndExport.ts     # LocalStorage persistence + CSV/JSON exporters
+    ├── App.tsx
+    ├── index.css
+    ├── main.tsx
+    ├── assets/images/
+    │   ├── app-icon.jpg
+    │   ├── bp-monitor.jpg
+    │   ├── clinic-lounge.jpg
+    │   ├── lab-diagnostics.jpg
+    │   ├── midwife-care.jpg
+    │   └── pregnancy-anatomy.jpg
+    ├── components/
+    │   ├── BpTrajectoryChart.tsx
+    │   ├── ClinicQueueView.tsx
+    │   ├── DemoVideoModal.tsx
+    │   ├── FairnessAuditView.tsx
+    │   ├── Header.tsx
+    │   ├── HelpGuideView.tsx
+    │   ├── OfflineIndicator.tsx
+    │   ├── PWAInstallButton.tsx
+    │   ├── ReferralSlipModal.tsx
+    │   ├── RiskBadge.tsx
+    │   ├── SampleConfirmModal.tsx
+    │   └── TriageTrackerView.tsx
+    ├── data/
+    │   └── clinicalCatalog.ts
     ├── hooks/
-    │   ├── usePWAInstall.ts          # Browser install prompt & iOS standalone detection
-    │   └── useOnlineStatus.ts        # Live online/offline listener
-    └── components/
-        ├── Header.tsx                # Responsive desktop tabs + mobile bottom bar
-        ├── TriageTrackerView.tsx     # Main 6-step antenatal assessment workspace
-        ├── ClinicQueueView.tsx       # Daily/Total searchable queue + export actions
-        ├── FairnessAuditView.tsx     # Regional & linguistic parity governance dashboard
-        ├── HelpGuideView.tsx         # Offline reference manual & phrase guide
-        ├── BpTrajectoryChart.tsx     # SVG 3-visit SBP/DBP trajectory chart
-        ├── ReferralSlipModal.tsx     # Print-ready referral slip (`window.print`)
-        ├── SampleConfirmModal.tsx    # Form overwrite confirmation modal
-        ├── DemoVideoModal.tsx        # Video walkthrough player modal
-        ├── PWAInstallButton.tsx      # Conditional PWA install button
-        ├── OfflineIndicator.tsx      # Offline status banner
-        └── RiskBadge.tsx             # High / Moderate / Low tier badge
+    │   ├── useOnlineStatus.ts
+    │   └── usePWAInstall.ts
+    ├── types/
+    │   └── maternal.ts
+    └── utils/
+        ├── riskEngine.ts
+        ├── riskEngine.test.ts
+        └── storageAndExport.ts
 ```
 
----
+## 2. Local Setup & Verification
 
-## 2. Installation & Local Development
-
-Requires **Node.js 20+**.
-
-1. Install dependencies:
+1. Extract the ZIP folder and run `npm install`.
+2. Start local dev preview on port 3000 with `npm run dev`.
+3. Verify TypeScript types and automated clinical logic tests:
    ```bash
-   npm install
+   npm run lint
+   npm test
    ```
-2. Start the development server (`http://localhost:3000`):
-   ```bash
-   npm run dev
-   ```
-3. Build production PWA bundle into `dist/`:
+4. Build production assets into `dist/`:
    ```bash
    npm run build
    ```
-4. Preview production bundle locally (including generated Service Worker):
-   ```bash
-   npm run preview
-   ```
 
----
+## 3. Customization
 
-## 3. Customizing Branding & Colors
-
-- **Colors**: Primary deep botanical teal (`#062522`, `#0B3B36`, `#0E4842`), champagne gold (`#DFB35C`, `#EFD08C`), and warm rose (`#C24162`, `#DB6482`) variables are defined in `src/index.css` and component utility classes.
-- **App Name & PWA Manifest**: Update `manifest` inside `vite.config.ts` and `<title>` / meta tags in `index.html`.
-- **Icons**: Replace files in `public/` (`icon.svg`, `pwa-192x192.png`, `pwa-512x512.png`, `pwa-maskable-512x512.png`, `apple-touch-icon.png`).
-- **Languages & Clinic Presets**: Edit `LANGUAGE_PACK`, `NLP_KEYWORDS`, `SYMPTOM_ITEMS`, `PHC_PRESETS`, and `GEOPOLITICAL_ZONES` in `src/data/clinicalCatalog.ts`.
-
----
+- **Clinical Thresholds & Logic**: Edit `src/utils/riskEngine.ts` and corresponding unit tests in `src/utils/riskEngine.test.ts`.
+- **Languages, Symptoms & Presets**: Update `LANGUAGE_PACK`, `NLP_KEYWORDS`, `SYMPTOM_ITEMS`, `PHC_PRESETS`, `EXAMPLE_CASE`, and `GEOPOLITICAL_ZONES` in `src/data/clinicalCatalog.ts`.
+- **Theme Colors & Typography**: Customize CSS variables in `src/index.css` and component styling classes.
+- **PWA Identity & Icons**: Edit `manifest` fields in `vite.config.ts`, update page metadata in `index.html`, and replace PNG/SVG icons in `public/`.
+- **Optional Walkthrough Video**: Copy `.env.example` to `.env` and set `VITE_WALKTHROUGH_VIDEO_URL` to a hosted MP4 URL if you want a video player inside the Workflow Tour dialog instead of the built-in image tour.
 
 ## 4. Deployment
 
-The production output in `dist/` is a static single-page React PWA and can be hosted on any static provider (Netlify, Vercel, Cloudflare Pages, Firebase Hosting, Nginx, or Apache) over HTTPS so Service Worker offline caching and PWA installation activate automatically.
+Serve the `dist/` folder from any HTTPS static host (Netlify, Vercel, Cloudflare Pages, Nginx, or Apache). HTTPS enables the generated Service Worker (`dist/sw.js`) and Web App Manifest (`dist/manifest.webmanifest`) so users can install the app to Android, iOS, or desktop devices for offline clinic use.

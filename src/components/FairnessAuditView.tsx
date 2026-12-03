@@ -135,7 +135,7 @@ export const FairnessAuditView: React.FC<FairnessAuditViewProps> = ({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
         <div className="rounded-xl border border-[#c8963e] bg-white p-5 sm:p-6">
-          <h2 className="text-base font-bold text-slate-900">01. Diverse Regional Calibration &amp; Fairness</h2>
+          <h2 className="text-base font-bold text-slate-900">Diverse Regional Calibration &amp; Fairness</h2>
           <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
             Preventing geographic, demographic, and linguistic bias across Nigeria&apos;s six geopolitical zones.
           </p>
@@ -176,7 +176,7 @@ export const FairnessAuditView: React.FC<FairnessAuditViewProps> = ({
         </div>
 
         <div className="rounded-xl border border-[#c8963e] bg-white p-5 sm:p-6">
-          <h2 className="text-base font-bold text-slate-900">02. Poor Data Quality &amp; Edge-Case Safeguards</h2>
+          <h2 className="text-base font-bold text-slate-900">Poor Data Quality &amp; Edge-Case Safeguards</h2>
           <p className="mt-1 mb-4 text-xs sm:text-sm text-slate-500">
             Fail-safe behavior when lab strips are out of stock, paper histories are missing, or vitals contain errors.
           </p>
@@ -218,7 +218,7 @@ export const FairnessAuditView: React.FC<FairnessAuditViewProps> = ({
       </div>
 
       <div className="rounded-xl border border-[#c8963e] bg-white p-5 sm:p-6">
-        <h2 className="text-base font-bold text-slate-900">03. On-Device Regional &amp; Language Audit Log</h2>
+        <h2 className="text-base font-bold text-slate-900">On-Device Regional &amp; Language Audit Log</h2>
         <p className="mt-1 mb-3 text-xs sm:text-sm text-slate-500">
           Live {metricScope === 'daily' ? 'daily' : 'cumulative'} summary computed locally from verified clinical visits.
         </p>
